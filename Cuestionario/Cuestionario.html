@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Contacto</title>
+  <link rel="stylesheet" href="Cuestionario .css">
+</head>
+<body>
+
+  <div class="contenedor-contacto">
+    <h1>Información de Contacto</h1>
+    <p class="descripcion">Déjanos tus datos y nos pondremos en contacto contigo pronto.</p>
+
+    <form action="#" method="POST">
+      <!-- Nombre Completo -->
+      <div class="campo">
+        <label for="nombre">Nombre completo *</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required>
+      </div>
+
+      <!-- Correo Electrónico -->
+      <div class="campo">
+        <label for="correo">Correo electrónico *</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+      </div>
+
+      <!-- Teléfono (Solo números) -->
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input 
+          type="tel" 
+          id="telefono" 
+          name="telefono" 
+          placeholder="Ej. 5512345678"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="10"
+          oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+        >
+      </div>
+
+      <!-- Motivo de contacto -->
+      <div class="campo">
+        <label for="motivo">Motivo de contacto *</label>
+        <select id="motivo" name="motivo" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="consulta">Consulta general</option>
+          <option value="cotizacion">Solicitar cotización</option>
+          <option value="soporte">Soporte técnico</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <!-- Mensaje -->
+      <div class="campo">
+        <label for="mensaje">Mensaje *</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí los detalles..." required></textarea>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="botones-accion">
+        <button type="submit" class="boton-enviar">Enviar Datos</button>
+        <a href="../Pagina_principal/index.html" class="boton-volver">Volver a la página principal</a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
